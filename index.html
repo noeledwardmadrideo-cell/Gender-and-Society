@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gender Communication and Technology</title>
+<meta name="claude:search" content="A Manim-style animated slide deck on gender, ICTs and agriculture. Click or use arrow keys to reveal each idea. Black background with self-drawing shapes.">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center;font-family:"Latin Modern Roman","CMU Serif",Georgia,serif;cursor:pointer;user-select:none}
+svg{width:100%;height:100%}
+text{fill:#fff}
+.s{opacity:0;visibility:hidden}
+.s.on{opacity:1;visibility:visible}
+.on text{animation:write .9s ease both}
+.on .d{stroke-dasharray:1;animation:draw 1s ease both}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<svg id="v" viewBox="0 0 1280 720" role="img" aria-label="Slides"></svg>
+<script>
+const B='#58C4DD',G='#83C167',Y='#F4D345',R='#FC6255',P='#B189C6',W='#fff';
+const T=(x,y,t,z=30,c=W,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" style="fill:${c}" text-anchor="${a}">${t}</text>`;
+const L=(x,y,t,z=30,c=W)=>t.split('|').map((l,i)=>T(x,y+i*z*1.35,l,z,c)).join('');
+const D=(d,c=W,w=4)=>`<path class="d" pathLength="1" d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const box=(x,y,w,h,c)=>D(`M${x} ${y}h${w}v${h}h${-w}z`,c,3);
+const circ=(x,y,r,c)=>D(`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,c);
+const H=t=>T(640,75,t,46)+D('M440 100H840',Y,3);
+const card=(x,y,w,h,c,head,body,z=23)=>box(x,y,w,h,c)+T(x+w/2,y+40,head,29,c)+L(x+w/2,y+78,body,z);
+const slides=[
+[ T(640,220,'Gender Communication',64)+T(640,300,'and Technology',64)+D('M340 335H940',B)+T(640,385,'Presented by: Jillian Doble and Noel Edward Madrideo',30,Y),
+  circ(480,520,70,R)+T(480,530,'Gender',30,R)+circ(640,520,70,G)+T(640,530,'Rural',30,G)+circ(800,520,70,B)+T(800,530,'Digital',30,B)],
+[ H('The digital revolution'),
+  L(640,170,'ICTs can drive agricultural and rural development, especially for|the poorest smallholders: better production, stronger market links,|and a way into agricultural value chains.',28),
+  card(120,320,480,190,G,'Opportunity','New ways to work, get information|and connect. It could speed up|progress towards gender equality.'),
+  card(680,320,480,190,R,'Risk','Those left behind face new challenges.|The rural digital divide persists, and|existing inequalities could worsen.'),
+  L(640,580,'Much potential is untapped, particularly for women, who are key to|agricultural production, rural income and development.',28,Y)],
+[ H('What counts as ICT?')+L(640,145,'Devices, networks, services and applications, old and new',28)+circ(640,440,75,G)+T(640,450,'Farmers',32,G),
+  ...[['Telephone','Interactive voice response',R],['Mobile','Advice, sales, banking, networking',B],['Internet and broadband','Knowledge sharing, trading',G],['Sensor networks','Real-time information',Y],['Data storage and analytics','Precision agriculture',B],['Satellite','Weather, remote sensing',R],['Broadcasting','Expertise sharing, advice',P],['Computers and websites','Farm information and markets',G]].map((a,i)=>{const r=i<4,y=200+(r?i:7-i)*120,x=r?820:40;return D(`M${r?712:568} ${440+(y+45-440)*.3}L${r?820:460} ${y+45}`,a[2],2)+box(x,y,420,90,a[2])+T(x+210,y+38,a[0],28,a[2])+T(x+210,y+70,a[1],21)})],
+[ H('ICTs in the global goals'),
+  ...[['1','No poverty','Equal rights to resources, new technology and finance',R],['2','Zero hunger','Agricultural technology and timely market information',Y],['4','Quality education','Scholarships for ICT study; more people with ICT skills',R],['5','Gender equality','Use ICT to empower women; track phone ownership by sex',R],['9','Infrastructure','Universal, affordable Internet; mobile network coverage',Y],['16','Strong institutions','Public access to information',B],['17','Partnerships','Technology sharing, broadband and Internet use',B]].map((a,i)=>{const y=130+i*80;return box(100,y,64,64,a[3])+T(132,y+43,a[0],32,a[3])+T(190,y+42,a[1],30,a[3],'start')+T(500,y+41,a[2],26,W,'start')})],
+[ H('The triple divide'),
+  card(50,140,370,330,B,'Digital divide','Who has modern ICTs|and who does not.||Developed countries had|twice the mobile-broadband|subscriptions per 100 people|of developing countries|(ITU, 2017).'),
+  card(455,140,370,330,G,'Rural divide','Rural areas trail cities.||Poor infrastructure,|no electricity,|no mobile signal,|low incomes and|low literacy.'),
+  card(860,140,370,330,R,'Gender divide','Women have less access,|use and control.||2017 Internet use:|men 50.9%, women 44.9%.|LDCs: 1 in 7 women,|1 in 5 men.'),
+  D('M235 480L640 570M640 480V570M1045 480L640 570',Y,3)+T(640,620,'Rural women are the most disadvantaged',36,Y)+T(640,670,'The Americas are an exception: more women than men use the Internet.',23)],
+[ H('E-agriculture')+L(640,145,'Designing and applying ICTs in farming, fisheries, forestry and livestock',28),
+  circ(640,430,110,W)+L(640,420,'Role of ICTs|in agriculture',30),
+  ...['Regulatory frameworks','Capacity and empowerment','Finance and insurance','Food safety and traceability','Innovation systems','Sustainable farming','Disaster early warning','Market access'].map((n,i)=>{const r=i>3,y=240+(i%4)*125,c=[G,Y,R,B][i%4];return D(`M${r?750:530} 430L${r?840:440} ${y}`,c,2)+box(r?840:60,y-38,380,76,c)+T(r?1030:250,y+10,n,28,c)})],
+[ H('Why it matters for rural women'),
+  L(640,180,'Less access to information and new technology',34,R),
+  D('M640 210V265m-12-16l12 16 12-16',W,3)+L(640,310,'Harder to make informed choices about what to produce',34),
+  D('M640 340V395m-12-16l12 16 12-16',W,3)+L(640,440,'Less influence in the community and in decisions',34),
+  box(160,520,960,130,G)+L(640,575,'Pay attention to gender differences and hear women’s voices,|so that technology does not deepen inequality.',32,G)]
+];
+const E=(x,y,e,z=90)=>T(x,y,e,z);
+// three-panel story: [emoji, line 1|line 2, colour]
+const story=(title,panels,ask)=>[H(title),...panels.map((p,i)=>{const x=60+i*420;return box(x,150,320,370,p[2])+E(x+160,300,p[0])+L(x+160,400,p[1],25)+(i<2?D(`M${x+332} 335h76m-18-14l18 14-18 14`,Y,4):'')}),box(100,565,1080,100,Y)+L(640,608,ask,28,Y)];
+const ice=[H('Icebreaker: keep only one')+E(640,210,'🌀🌾',80)+L(640,285,'A typhoon is coming and your harvest is almost ready.|You can keep only one. Which do you choose?',32),
+ ...[['📻','A. Radio',R],['📱','B. Mobile phone',B],['🌐','C. Internet',G],['🧑‍🤝‍🧑','D. A neighbour',P]].map((a,i)=>{const x=60+i*300;return box(x,380,260,190,a[2])+E(x+130,475,a[0],70)+T(x+130,540,a[1],27,a[2])}),
+ L(640,625,'Raise your hand, then share one reason (3 minutes).|What if the phone belonged to someone else in your home?',28,Y)];
+const stories=[
+story('Scenario: Maria gets a price',[['👩‍🌾','Maria sells vegetables|to the only buyer|who visits',R],['📱','She receives a text|with today’s market|prices',B],['🤝','She bargains and|earns more from|the same harvest',G]],'What might happen if only her husband had the phone?'),
+story('Scenario: a pest appears',[['🐛','Jose finds insects|eating his rice|leaves',R],['📸','He sends a photo to|an extension worker|by mobile',B],['📻','The advice is shared|on local radio for|other farmers',G]],'Which ICTs did you spot? Which is old and which is new?'),
+story('Scenario: one village, many goals',[['👧','Liza learns computer|skills at school|(Goal 4)',R],['👩‍💻','She helps her mother|use a phone for|farm advice (Goal 5)',P],['🌾','The family grows and|sells more food|(Goals 1 and 2)',G]],'Which other goal could this village reach next?'),
+story('Scenario: Ana’s three walls',[['📵','Digital: Ana has no|smartphone or|mobile data',B],['⛰️','Rural: the signal is|only up on the hill,|an hour away',G],['🚺','Gender: her brother|keeps the only phone|in the family',R]],'Which wall would you remove first, and how?'),
+story('Scenario: storm warning',[['🛰️','Satellite data shows|a storm heading to|the province',B],['📲','An alert reaches|farmers and fishers|in time',Y],['🛖','They harvest early|and secure boats|and animals',G]],'Who in your community might not receive the alert?'),
+story('Scenario: a seat at the meeting',[['🤷‍♀️','Rosa hears of a seed|programme after it|has closed',R],['👩‍🏫','A women’s group|trains her and shares|a phone',B],['🙋‍♀️','She joins early and|speaks up in the|village meeting',G]],'What can your class or community do to help?')];
+// order: title, icebreaker, then each lesson slide followed by its scenario
+slides.splice(0,slides.length,slides[0],ice,...stories.flatMap((st,i)=>[slides[i+1],st]));
+const fact=[H('Fun fact break 🤯'),
+ E(230,230,'📞',80)+L(730,200,'The first handheld mobile call was in 1973.|The phone weighed about 1 kilogram!',32,B),
+ E(230,390,'💌',80)+L(730,360,'The first text message, sent in 1992,|said “Merry Christmas”.',32,G),
+ E(230,550,'🛰️',80)+L(730,520,'The first artificial satellite, Sputnik 1,|was launched in 1957.',32,P)];
+const guess=[H('Guess before you see! 🤔')+L(640,200,'In the least developed countries in 2017,|how many women used the Internet?',36),
+ ...['A. 1 in 2','B. 1 in 4','C. 1 in 7'].map((t,i)=>box(130+i*360,310,300,110,B)+T(280+i*360,378,t,40)),
+ box(850,310,300,110,Y)+L(640,500,'Answer: C. Only 1 in 7 women,|compared with 1 in 5 men.',40,Y),
+ E(640,660,'👩🏽👩🏽👩🏽👩🏽👩🏽👩🏽👩🏽',50)];
+const myth=[H('Myth or fact? 👍👎')+L(640,150,'Thumbs up for fact, thumbs down for myth',28),
+ ...[['Radio is not an ICT.','MYTH: old tools count too',R],['ICTs can help warn farmers of disasters.','FACT: early warning is one role',G],['New technology always closes the gender gap.','MYTH: it can also widen it',R]].flatMap((q,i)=>{const y=230+i*155;return [box(120,y-40,1040,120,W)+T(640,y+5,q[0],32),T(640,y+55,q[1],32,q[2])]})];
+const exit=[H('Your mission 🚀'),E(640,250,'🌱',110),L(640,360,'With a partner, invent one ICT idea that helps a woman farmer.',34),
+ box(140,430,1000,180,G)+L(640,480,'Give it a name. Say what problem it solves.|Explain how she can use it without a smartphone,|electricity or strong signal.',30,G),L(640,670,'30-second pitch. The class votes with applause! 👏',32,Y)];
+// mixed order so lessons, stories and games alternate
+{const a=slides.slice(),g=i=>a[i];slides.splice(0,a.length,g(0),g(1),g(3),g(2),fact,g(4),g(5),g(6),g(7),guess,g(9),g(8),g(11),g(10),myth,g(13),g(12),exit)}
+const ph1=[H('The Philippines today: the divide'),
+ L(640,200,'48.8% of households had internet at home in 2024.',38,B),
+ L(640,300,'Top barrier for homes without it:|cost of subscription (58.3%).',34,R),
+ L(640,450,'Awareness of cybersecurity and data privacy:|urban 42.9%, rural 22.7%|women 35.8%, men 31.1%',34,G),
+ T(640,660,'Source: PSA, 2024 National ICT Household Survey',22,'#aaa')];
+const ph2=[H('The Philippines today: farming'),
+ card(50,160,370,400,B,'Farm data','July 2026: DA launched|the AbCDE platform|for farmer profiles and|price monitoring.||Full operation is|expected by|January 2027.'),
+ card(455,160,370,400,G,'Climate advice','September 2026: DA and|PAGASA agreed to share|climate data for more|local farm advisories,|including for women,|youth and Indigenous|Peoples.'),
+ card(860,160,370,400,R,'El Ni\u00f1o','PAGASA flagged a likely|very strong El Ni\u00f1o|from October 2026|to January 2027.||Timely warnings help|farmers plan water use.'),
+ L(640,620,'Ask: will rural women without a phone or signal receive these?',30,Y),
+ T(640,685,'Sources: Department of Agriculture, GMA News, Daily Tribune, DOST',20,'#aaa')];
+slides.splice(-1,0,ph1,ph2);
+let s=0,k=0;
+// rebus icebreaker: all puzzles first, then one answer per click
+const rebus=(title,list,n)=>[H(title),list.map((r,i)=>{const y=180+i*100;return box(80,y-45,1120,80,B)+T(130,y+8,n+i,32,Y)+T(500,y+10,r[0],38)}).join(''),...list.map((r,i)=>T(1000,188+i*100,r[1],34,G))];
+const r1=rebus('Rebus icebreaker: 1 to 5',[['IN + TER + \u{1F945}','INTERNET'],['SAT + EL + \u{1F4A1}','SATELLITE'],['B + \u{1F6E3}\uFE0F + \u{1F3A3}','BROADCAST'],['\u{1F945} + \u{1F4BC}','NETWORK'],['\u{1F578}\uFE0F + \u{1F440}','WEBSITE']],1);
+const r2=rebus('Rebus icebreaker: 6 to 10',[['TEL + E + \u{1F4F1}','TELEPHONE'],['\u{1F9DE} \u2212 IE + DER','GENDER'],['FAR + \u{1F9DC} \u2212 MAID','FARMER'],['\u2714\uFE0F + \u{1F47D}','MARKET'],['TECH + \u{1F645} + \u{1FAB5} + Y','TECHNOLOGY']],6);
+const words=['Telephone','Mobile','Internet','Sensors','Data','Satellite','Broadcasting','Computers'];
+const grid=c=>words.map((w,i)=>{const x=80+(i%4)*285,y=220+Math.floor(i/4)*150;return box(x,y,260,110,c)+T(x+130,y+66,w,32,c)}).join('');
+const memory=[H('Memory game: 8 ICT tools'),L(640,150,'You have 15 seconds. Memorize them all!',32,Y)+grid(B),
+ '<rect width="1280" height="600" y="115" fill="#000"/>'+L(640,360,'Now write down all eight from memory.',44,Y),
+ '<rect width="1280" height="600" y="115" fill="#000"/>'+L(640,160,'Check your answers. Who got 8 out of 8?',32,G)+grid(G)];
+const quiz=[H('Mental quiz: no notes!'),...[['Name the three parts of the triple divide.','Digital, rural, gender'],['Which SDG is Gender Equality?','Goal 5'],['ICT stands for?','Information and Communications Technology'],['Who faces the triple divide most?','Rural women'],['Name one role of ICTs in agriculture.','Any, e.g. market access']].flatMap((q,i)=>{const y=175+i*105;return [T(640,y,(i+1)+'. '+q[0],32),T(640,y+44,q[1],30,G)]})];
+slides.splice(4,1,memory);slides.splice(1,1,r1,r2);slides.splice(-1,0,quiz);
+slides.pop(); // remove the mission slide
+const goals=[['1','No poverty'],['2','Zero hunger'],['4','Quality education'],['5','Gender equality'],['9','Industry, innovation and infrastructure'],['16','Peace, justice and strong institutions'],['17','Partnerships for the goals']];
+const gy=i=>155+i*78;
+const goalQuiz=[H('Recall: what is each goal?'),goals.map((g,i)=>box(180,gy(i),110,62,Y)+T(235,gy(i)+43,g[0],34,Y)).join(''),...goals.map((g,i)=>T(330,gy(i)+42,g[1],32,G,'start'))];
+slides.splice(slides.findIndex(sl=>sl[0].includes('global goals'))+1,0,goalQuiz);const v=document.getElementById('v');
+v.innerHTML=slides.map(sl=>'<g>'+sl.map(x=>`<g class="s">${x}</g>`).join('')+'</g>').join('')+'<text id="n" x="1260" y="705" font-size="18" text-anchor="end" style="fill:#888;animation:none"></text>';
+function show(){[...v.children].slice(0,-1).forEach((g,i)=>{g.style.display=i==s?'':'none';[...g.children].forEach((e,j)=>e.classList.toggle('on',i==s&&j<=k))});v.lastChild.textContent=`${s+1} / ${slides.length}`}
+function next(){if(k<slides[s].length-1)k++;else if(s<slides.length-1){s++;k=0}show()}
+function back(){if(k>0)k--;else if(s>0){s--;k=slides[s].length-1}show()}
+onclick=e=>e.clientX<innerWidth*.25?back():next();
+onkeydown=e=>{if([' ','ArrowRight','ArrowDown','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}if(e.key=='f')document.documentElement.requestFullscreen?.()};
+show();
+</script>
